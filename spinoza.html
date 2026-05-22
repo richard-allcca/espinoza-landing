@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Dios de Spinoza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf7f2;
+      --ink: #1a1510;
+      --sepia: #7a5c3a;
+      --gold: #c9a55a;
+      --gold-light: #e8d5a3;
+      --muted: #9a8c7e;
+      --border: rgba(201, 165, 90, 0.3);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.85;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.6;
+    }
+
+    /* Decorative top border */
+    .top-ornament {
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    }
+
+    /* Hero header */
+    header {
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,165,90,0.12) 0%, transparent 70%);
+    }
+
+    .ornament {
+      display: block;
+      color: var(--gold);
+      font-size: 1.6rem;
+      letter-spacing: 0.4em;
+      margin-bottom: 1.5rem;
+      opacity: 0.7;
+    }
+
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      color: var(--ink);
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 span {
+      display: block;
+      font-weight: 400;
+      font-size: 0.55em;
+      color: var(--sepia);
+      letter-spacing: 0.2em;
+      margin-top: 0.4rem;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.5rem auto;
+      max-width: 320px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .divider::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .divider-center {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    /* Context note */
+    .context {
+      max-width: 680px;
+      margin: 0 auto 3rem;
+      padding: 1.8rem 2.5rem;
+      border-left: 3px solid var(--gold);
+      background: rgba(201, 165, 90, 0.06);
+      font-style: italic;
+      color: var(--sepia);
+      font-size: 1rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .context strong {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Main content */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* Opening intro */
+    .intro-block {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 2.5rem 3rem;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .intro-block::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 2rem; right: 2rem;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .intro-block p {
+      color: var(--sepia);
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    /* Speech sections */
+    .speech {
+      position: relative;
+      margin-bottom: 2.8rem;
+    }
+
+    .speech-icon {
+      position: absolute;
+      left: -2.5rem;
+      top: 0.1rem;
+      color: var(--gold);
+      font-size: 2rem;
+      line-height: 1;
+      opacity: 0.5;
+      font-family: Georgia, serif;
+    }
+
+    .speech p {
+      font-size: 1.08rem;
+      line-height: 1.95;
+      color: var(--ink);
+      margin-bottom: 1.4rem;
+    }
+
+    .speech p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Highlighted passages */
+    .highlight {
+      background: linear-gradient(180deg, transparent 60%, rgba(201,165,90,0.2) 60%);
+      font-weight: 600;
+    }
+
+    /* Section dividers */
+    .section-break {
+      text-align: center;
+      margin: 3rem 0;
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 0.5em;
+      opacity: 0.6;
+    }
+
+    /* Final closing */
+    .closing {
+      text-align: center;
+      margin-top: 4rem;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .closing .author {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .closing .author-desc {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--ink);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    header, .context, .intro-block, .speech {
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .speech:nth-child(1) { animation-delay: 0.1s; }
+    .speech:nth-child(2) { animation-delay: 0.2s; }
+    .speech:nth-child(3) { animation-delay: 0.3s; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      body { font-size: 17px; }
+      header { padding: 3rem 1.5rem 2.5rem; }
+      main { padding: 0 1.2rem 4rem; }
+      .intro-block { padding: 1.8rem 1.5rem; }
+      .speech-icon { display: none; }
+      .context { padding: 1.2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-ornament"></div>
+
+<header>
+  <span class="ornament">✦ ✦ ✦</span>
+  <p class="subtitle">Filosofía del siglo XVII</p>
+  <h1>El Dios de Spinoza<span>según Baruch de Spinoza</span></h1>
+  <div class="divider"><span class="divider-center">✦</span></div>
+</header>
+
+<main>
+
+  <aside class="context">
+    <strong>¿Por qué Einstein creía en el Dios de Spinoza?</strong><br>
+    Cuando Einstein daba conferencias en universidades de EUA, los estudiantes solían preguntarle: <em>"¿Cree usted en Dios?"</em> Su respuesta invariable era: <em>"Creo en el Dios de Spinoza."</em> Baruch de Spinoza fue un filósofo holandés del siglo XVII, considerado uno de los grandes racionalistas junto con Descartes. Esto es lo que él imaginaba que Dios nos diría.
+  </aside>
+
+  <div class="intro-block">
+    <p>Lo que sigue es una recreación filosófica: la voz de un Dios que no juzga, no castiga y no reside en templos, sino en todo lo que vive y late. Un Dios que es, en esencia, la propia Naturaleza.</p>
+  </div>
+
+  <!-- Sección 1 -->
+  <div class="speech">
+    <span class="speech-icon">"</span>
+    <p>Deja ya de estar rezando y dándote golpes en el pecho. Lo que quiero que hagas es que <span class="highlight">salgas al mundo a disfrutar de tu vida</span>. Quiero que goces, que cantes, que te diviertas y que disfrutes de todo lo que he hecho para ti.</p>
+    <p>Deja ya de ir a esos templos lúgubres, oscuros y fríos que tú mismo construiste y que dices que son mi casa. <span class="highlight">Mi casa está en las montañas, en los bosques, los ríos, los lagos, las playas.</span> Ahí es en donde vivo y ahí expreso mi amor por ti.</p>
+  </div>
+
+  <div class="section-break">· · ·</div>
+
+  <!-- Sección 2 -->
+  <div class="speech">
+    <p>Deja ya de culparme de tu vida miserable. Yo nunca te dije que había nada malo en ti, ni que eras un pecador, ni que tu sexualidad fuera algo malo. <span class="highlight">El sexo es un regalo que te he dado</span> y con el que puedes expresar tu amor, tu éxtasis, tu alegría. Así que no me culpes a mí por todo lo que te han hecho creer.</p>
+    <p>Deja ya de estar leyendo supuestas escrituras sagradas que nada tienen que ver conmigo. Si no puedes leerme en un amanecer, en un paisaje, en la mirada de tus amigos, en los ojos de tu hijito… <span class="highlight">no me encontrarás en ningún libro.</span></p>
+  </div>
+
+  <div class="section-break">· · ·</div>
+
+  <!-- Sección 3 -->
+  <div class="speech">
+    <p>Confía en mí y deja de pedirme. ¿Me vas a decir a mí cómo hacer mi trabajo? Deja de tenerme tanto miedo. <span class="highlight">Yo no te juzgo, ni te critico, ni me enojo, ni me molesto, ni castigo. Yo soy puro amor.</span></p>
+    <p>Deja de pedirme perdón —no hay nada que perdonar. Si yo te hice, yo te llené de pasiones, de limitaciones, de placeres, de sentimientos, de necesidades, de incoherencias, de libre albedrío. ¿Cómo puedo culparte si respondes a algo que yo puse en ti? ¿Cómo puedo castigarte por ser como eres, si yo soy el que te hice?</p>
+    <p>¿Crees que podría yo crear un lugar para quemar a todos mis hijos que se porten mal, por el resto de la eternidad? ¿Qué clase de Dios puede hacer eso?</p>
+  </div>
+
+  <div class="section-break">· · ·</div>
+
+  <!-- Sección 4 -->
+  <div class="speech">
+    <p>Olvídate de cualquier tipo de mandamientos, de cualquier tipo de leyes; esas son artimañas para manipularte, para controlarte, que solo crean culpa en ti. <span class="highlight">Respeta a tus semejantes y no hagas lo que no quieras para ti.</span> Lo único que te pido es que pongas atención en tu vida, que tu estado de alerta sea tu guía.</p>
+    <p>Amado mío, <span class="highlight">esta vida no es una prueba, ni un escalón, ni un ensayo, ni un preludio hacia el paraíso. Esta vida es lo único que hay, aquí y ahora,</span> y lo único que necesitas.</p>
+    <p>Te he hecho absolutamente libre. No hay premios ni castigos, no hay pecados ni virtudes, nadie lleva un marcador, nadie lleva un registro. Eres absolutamente libre para crear en tu vida un cielo o un infierno.</p>
+  </div>
+
+  <div class="section-break">· · ·</div>
+
+  <!-- Sección 5 -->
+  <div class="speech">
+    <p>No te podría decir si hay algo después de esta vida, pero te puedo dar un consejo: <span class="highlight">vive como si no lo hubiera.</span> Como si esta fuera tu única oportunidad de disfrutar, de amar, de existir. Así, si no hay nada, habrás disfrutado de la oportunidad que te di. Y si lo hay, ten por seguro que no te voy a preguntar si te portaste bien o mal.</p>
+    <p>Te voy a preguntar: <span class="highlight">¿Te gustó? ¿Te divertiste? ¿Qué fue lo que más disfrutaste? ¿Qué aprendiste?</span></p>
+  </div>
+
+  <div class="section-break">· · ·</div>
+
+  <!-- Sección 6 -->
+  <div class="speech">
+    <p>Deja de creer en mí. Creer es suponer, adivinar, imaginar. Yo no quiero que creas en mí: <span class="highlight">quiero que me sientas en ti.</span> Quiero que me sientas cuando besas a tu amada, cuando arropas a tu hijita, cuando acaricias a tu perro, cuando te bañas en el mar.</p>
+    <p>Deja de alabarme. ¿Qué clase de Dios ególatra crees que soy? Me aburre que me alaben. ¿Te sientes agradecido? <span class="highlight">Demuéstralo cuidando de ti, de tu salud, de tus relaciones, del mundo.</span> Esa es la forma de alabarme.</p>
+    <p>Deja de complicarte las cosas. Lo único seguro es que estás aquí, que estás vivo, que este mundo está lleno de maravillas. ¿Para qué necesitas más milagros? ¿Para qué tantas explicaciones?</p>
+    <p><span class="highlight">No me busques afuera, no me encontrarás. Búscame dentro… ahí estoy, latiendo en ti.</span></p>
+  </div>
+
+  <div class="closing">
+    <span class="author">— Baruch de Spinoza</span>
+    <span class="author-desc">Filósofo holandés, 1632 – 1677</span>
+  </div>
+
+</main>
+
+<footer>
+  <p>Texto filosófico recreado a partir del pensamiento de <span>Baruch de Spinoza</span> · Citado frecuentemente por Albert Einstein</p>
+</footer>
+
+</body>
+</html>
